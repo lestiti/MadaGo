@@ -76,12 +76,13 @@ export const HotelDetailModal: React.FC = () => {
           
           {/* Main Gallery Section with Living Video Motion */}
           <div className="space-y-3">
-            <div className="relative h-72 sm:h-96 rounded-2xl overflow-hidden bg-slate-900 shadow-inner group/modalImg">
+            <div className="kb-frame relative h-72 sm:h-96 rounded-2xl bg-slate-900 shadow-inner group/modalImg">
               <img
                 key={currentMainImg}
                 src={currentMainImg}
                 alt={selectedHotel.name}
-                className="w-full h-full object-cover animate-kenburns group-hover/modalImg:scale-110 transition-transform duration-700"
+                decoding="async"
+                className="w-full h-full object-cover kb kb--a"
               />
 
               {/* Shimmer Light Reflection */}
@@ -105,11 +106,18 @@ export const HotelDetailModal: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setActiveImg(imgUrl)}
-                  className={`relative w-20 h-16 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
+                  style={{ '--kb-delay': `${-(idx % 4) * 4.1}s` } as React.CSSProperties}
+                  className={`kb-frame kb-frame--soft relative w-20 h-16 rounded-xl flex-shrink-0 border-2 transition-all ${
                     currentMainImg === imgUrl ? 'border-amber-500 scale-105 shadow-md ring-2 ring-amber-400/50' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={imgUrl} alt="gallery thumbnail" className="w-full h-full object-cover animate-kenburns-reverse hover:scale-110 transition-transform duration-300" />
+                  <img
+                    src={imgUrl}
+                    alt="gallery thumbnail"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover kb kb--c"
+                  />
                   <div className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400/90" />
                 </button>
               ))}
@@ -170,11 +178,15 @@ export const HotelDetailModal: React.FC = () => {
                   className="bg-white border-2 border-slate-200 hover:border-emerald-600 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row gap-5 items-center justify-between transition-all"
                 >
                   <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-center">
-                    <img
-                      src={room.images[0]}
-                      alt={room.name}
-                      className="w-full sm:w-36 h-28 object-cover rounded-xl shadow-sm"
-                    />
+                    <div className="kb-frame relative w-full sm:w-36 h-28 rounded-xl shadow-sm bg-slate-900 flex-shrink-0">
+                      <img
+                        src={room.images[0]}
+                        alt={room.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover kb kb--b"
+                      />
+                    </div>
                     <div className="space-y-1 text-center sm:text-left">
                       <div className="flex items-center gap-2 justify-center sm:justify-start">
                         <span className="font-bold text-slate-900 text-base">{room.name}</span>
@@ -300,7 +312,16 @@ export const HotelDetailModal: React.FC = () => {
                 <div key={rev.id} className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-2.5">
-                      <img src={rev.userAvatar} alt={rev.userName} className="w-8 h-8 rounded-full object-cover" />
+                      <div className="kb-frame kb-frame--soft relative w-8 h-8 rounded-full flex-shrink-0 bg-slate-200">
+                        <img
+                          src={rev.userAvatar}
+                          alt={rev.userName}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover kb kb--c"
+                          style={{ '--kb-duration': '30s' } as React.CSSProperties}
+                        />
+                      </div>
                       <div>
                         <div className="font-bold text-xs text-slate-900">{rev.userName}</div>
                         <div className="text-[10px] text-slate-400">{rev.date}</div>

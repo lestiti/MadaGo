@@ -93,8 +93,8 @@ const MainContent: React.FC = () => {
             {/* Hotel Cards Grid */}
             {sortedHotels.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {sortedHotels.map((hotel) => (
-                  <HotelCard key={hotel.id} hotel={hotel} />
+                {sortedHotels.map((hotel, index) => (
+                  <HotelCard key={hotel.id} hotel={hotel} index={index} />
                 ))}
               </div>
             ) : (

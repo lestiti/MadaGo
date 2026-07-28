@@ -81,8 +81,8 @@ export const InteractiveMap: React.FC = () => {
 
       const popupHtml = `
         <div style="font-family: system-ui, sans-serif; width: 200px; text-align: left;">
-          <div style="overflow: hidden; border-radius: 8px; margin-bottom: 6px; height: 110px;">
-            <img src="${hotel.mainImage}" class="animate-kenburns" style="width: 100%; height: 100%; object-fit: cover;" />
+          <div class="kb-frame" style="border-radius: 8px; margin-bottom: 6px; height: 110px;">
+            <img src="${hotel.mainImage}" class="kb kb--a" style="width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <h4 style="margin: 0; font-size: 14px; font-weight: 800; color: #064e3b;">${hotel.name}</h4>
           <p style="margin: 2px 0 6px 0; font-size: 11px; color: #64748b;">${hotel.district} • ${hotel.starRating}★</p>
@@ -141,8 +141,8 @@ export const InteractiveMap: React.FC = () => {
 
       marker.bindPopup(`
         <div style="font-family: system-ui, sans-serif; width: 190px;">
-          <div style="overflow: hidden; border-radius: 8px; margin-bottom: 4px; height: 85px;">
-            <img src="${spot.image}" class="animate-kenburns-reverse" style="width: 100%; height: 100%; object-fit: cover;" />
+          <div class="kb-frame" style="border-radius: 8px; margin-bottom: 4px; height: 85px;">
+            <img src="${spot.image}" class="kb kb--b" style="width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <h5 style="margin: 0; font-size: 13px; font-weight: 800; color: #d97706;">${spot.name}</h5>
           <p style="margin: 2px 0; font-size: 10px; color: #475569;">${spot.category} • ${spot.distanceFromCenter}</p>

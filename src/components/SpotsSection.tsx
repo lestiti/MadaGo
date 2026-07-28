@@ -35,17 +35,22 @@ export const SpotsSection: React.FC = () => {
 
         {/* Spots Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {spots.map((spot) => (
+          {spots.map((spot, index) => (
             <div
               key={spot.id}
               className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between"
             >
               {/* Spot Image with Living Motion */}
-              <div className="relative h-52 overflow-hidden bg-slate-900 group/spot">
+              <div
+                className="kb-frame relative h-52 bg-slate-900 group/spot"
+                style={{ '--kb-delay': `${-(index % 5) * 3.4}s` } as React.CSSProperties}
+              >
                 <img
                   src={spot.image}
                   alt={spot.name}
-                  className="w-full h-full object-cover animate-kenburns-reverse group-hover/spot:scale-110 transition-transform duration-700"
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full h-full object-cover kb ${index % 2 === 0 ? 'kb--b' : 'kb--c'}`}
                 />
                 
                 {/* Light Sheen */}

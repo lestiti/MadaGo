@@ -1,55 +1,142 @@
 @import "tailwindcss";
 
-@keyframes kenburns {
+/* ============================================================
+   EFFET KEN BURNS — système "site vivant"
+   ------------------------------------------------------------
+   Le zoom au survol passe par la variable --kb-hover, multipliée
+   à l'intérieur des keyframes. Sans ça, une utilitaire Tailwind
+   `scale-110` ne s'applique JAMAIS : une animation en cours gagne
+   toujours sur une déclaration normale dans la cascade CSS.
+   ============================================================ */
+
+@property --kb-hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Amplitude de dérive maîtrisée : l'échelle minimale (1.08) est
+   toujours supérieure à 1 + 2 × translation max (2%), ce qui garantit
+   qu'aucun bord vide n'apparaît pendant le panoramique. */
+
+@keyframes kb-drift-a {
   0% {
-    transform: scale(1) translate(0, 0);
+    transform: scale(calc(1.08 * var(--kb-hover, 1))) translate3d(-1.6%, 1.2%, 0);
   }
-  33% {
-    transform: scale(1.1) translate(-1.2%, -1%);
-  }
-  66% {
-    transform: scale(1.15) translate(1%, -1.2%);
+  50% {
+    transform: scale(calc(1.18 * var(--kb-hover, 1))) translate3d(1.4%, -1.6%, 0);
   }
   100% {
-    transform: scale(1.04) translate(-0.5%, 0.8%);
+    transform: scale(calc(1.1 * var(--kb-hover, 1))) translate3d(1.8%, 1.4%, 0);
   }
 }
 
-@keyframes kenburns-reverse {
+@keyframes kb-drift-b {
   0% {
-    transform: scale(1.15) translate(1%, 1%);
+    transform: scale(calc(1.16 * var(--kb-hover, 1))) translate3d(1.5%, -1.4%, 0);
   }
-  33% {
-    transform: scale(1.05) translate(-1%, 0.5%);
-  }
-  66% {
-    transform: scale(1.12) translate(-0.8%, -1%);
+  50% {
+    transform: scale(calc(1.08 * var(--kb-hover, 1))) translate3d(-1.5%, 1.5%, 0);
   }
   100% {
-    transform: scale(1.02) translate(0, 0);
+    transform: scale(calc(1.2 * var(--kb-hover, 1))) translate3d(-1%, -1.6%, 0);
   }
 }
 
+@keyframes kb-drift-c {
+  0% {
+    transform: scale(calc(1.1 * var(--kb-hover, 1))) translate3d(1.2%, 1.4%, 0);
+  }
+  50% {
+    transform: scale(calc(1.2 * var(--kb-hover, 1))) translate3d(-1.6%, -1%, 0);
+  }
+  100% {
+    transform: scale(calc(1.12 * var(--kb-hover, 1))) translate3d(1%, -1.5%, 0);
+  }
+}
+
+/* Panoramique large et lent, pensé pour les grandes surfaces (hero). */
+@keyframes kb-pan {
+  0% {
+    transform: scale(calc(1.14 * var(--kb-hover, 1))) translate3d(-2%, 1.4%, 0);
+  }
+  50% {
+    transform: scale(calc(1.24 * var(--kb-hover, 1))) translate3d(1.6%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(calc(1.16 * var(--kb-hover, 1))) translate3d(2%, 1.6%, 0);
+  }
+}
+
+/* --- Classe de base ---------------------------------------- */
+.kb {
+  animation-name: kb-drift-a;
+  animation-duration: var(--kb-duration, 22s);
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-delay: var(--kb-delay, 0s);
+  animation-fill-mode: both;
+  /* Le survol interpole --kb-hover : aucun conflit avec l'animation. */
+  transition: --kb-hover 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.kb--a {
+  animation-name: kb-drift-a;
+  animation-duration: var(--kb-duration, 22s);
+}
+.kb--b {
+  animation-name: kb-drift-b;
+  animation-duration: var(--kb-duration, 26s);
+}
+.kb--c {
+  animation-name: kb-drift-c;
+  animation-duration: var(--kb-duration, 18s);
+}
+.kb--pan {
+  animation-name: kb-pan;
+  animation-duration: var(--kb-duration, 34s);
+}
+
+/* Cadres : le survol amplifie l'échelle déjà animée. */
+.kb-frame {
+  overflow: hidden;
+  isolation: isolate;
+}
+.kb-frame:hover .kb,
+.kb-frame:focus-visible .kb,
+.kb-frame:focus-within .kb {
+  --kb-hover: 1.09;
+}
+.kb-frame--soft:hover .kb {
+  --kb-hover: 1.05;
+}
+
+/* --- Reflets et pulsations "direct" ------------------------- */
 @keyframes wave-glimmer {
   0% {
     opacity: 0;
-    transform: translateX(-150%) translateY(-150%) rotate(30deg);
+    transform: translate3d(-150%, -150%, 0) rotate(30deg);
   }
   25% {
     opacity: 0.35;
   }
   50% {
     opacity: 0.5;
-    transform: translateX(180%) translateY(180%) rotate(30deg);
+    transform: translate3d(180%, 180%, 0) rotate(30deg);
   }
   100% {
     opacity: 0;
-    transform: translateX(180%) translateY(180%) rotate(30deg);
+    transform: translate3d(180%, 180%, 0) rotate(30deg);
   }
 }
 
 @keyframes live-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -59,25 +146,41 @@
   }
 }
 
-.animate-kenburns {
-  animation: kenburns 16s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.animate-kenburns-reverse {
-  animation: kenburns-reverse 20s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
 .animate-wave-glimmer {
-  animation: wave-glimmer 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: wave-glimmer var(--glimmer-duration, 7s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--kb-delay, 0s);
+  will-change: transform, opacity;
 }
 
 .animate-live-pulse {
   animation: live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation-delay: var(--kb-delay, 0s);
 }
 
-/* Hide scrollbars for overflow-x containers while allowing smooth scroll */
+/* --- Accessibilité : mouvement réduit ----------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .kb,
+  .kb--a,
+  .kb--b,
+  .kb--c,
+  .kb--pan {
+    animation: none;
+    transform: scale(1.04);
+    transition: transform 300ms ease;
+  }
+  .kb-frame:hover .kb {
+    transform: scale(1.08);
+  }
+  .animate-wave-glimmer {
+    animation: none;
+    opacity: 0;
+  }
+  .animate-live-pulse {
+    animation: none;
+  }
+}
+
+/* Masque les barres de défilement des carrousels horizontaux */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

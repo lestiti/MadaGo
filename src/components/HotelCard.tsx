@@ -5,9 +5,11 @@ import { Star, MapPin, Heart, Sparkles, ChevronRight } from 'lucide-react';
 
 interface HotelCardProps {
   hotel: Hotel;
+  /** Décale le départ de l'animation pour éviter un mouvement synchrone sur toute la grille. */
+  index?: number;
 }
 
-export const HotelCard: React.FC<HotelCardProps> = ({ hotel }) => {
+export const HotelCard: React.FC<HotelCardProps> = ({ hotel, index = 0 }) => {
   const { formatPrice, favorites, toggleFavorite, setSelectedHotel, reviews } = useApp();
   const [currentImgIdx, setCurrentImgIdx] = useState(0);
 
@@ -29,14 +31,19 @@ export const HotelCard: React.FC<HotelCardProps> = ({ hotel }) => {
     <div className="group bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
       
       {/* Hotel Image Container with Living Video Motion */}
-      <div className="relative h-56 sm:h-64 overflow-hidden bg-slate-900 group/img">
+      <div
+        className="kb-frame relative h-56 sm:h-64 bg-slate-900 group/img"
+        style={{ '--kb-delay': `${-(index % 6) * 2.7}s` } as React.CSSProperties}
+      >
         <img
           key={currentImgIdx}
           src={hotel.gallery[currentImgIdx] || hotel.mainImage}
           alt={hotel.name}
-          className="w-full h-full object-cover animate-kenburns group-hover/img:scale-110 transition-transform duration-700"
+          loading="lazy"
+          decoding="async"
+          className={`w-full h-full object-cover kb ${index % 2 === 0 ? 'kb--a' : 'kb--b'}`}
         />
-        
+
         {/* Shimmering Light Surface Reflection */}
         <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-amber-200/15 to-transparent pointer-events-none animate-wave-glimmer" />
 

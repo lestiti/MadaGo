@@ -25,8 +25,8 @@ export const SearchHero: React.FC = () => {
   return (
     <div className="relative overflow-hidden text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 border-b border-amber-500/20 min-h-[500px] flex items-center justify-center">
       {/* High Quality Tropical Beach Background Image with Living Motion */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat animate-kenburns transition-all"
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat kb kb--pan"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80')`
         }}
