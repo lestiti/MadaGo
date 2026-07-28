@@ -10,7 +10,7 @@ import { InteractiveMap } from './components/InteractiveMap';
 import { OwnerDashboard } from './components/OwnerDashboard/OwnerDashboard';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { NotificationToast } from './components/NotificationToast';
-import { SlidersHorizontal, Sun, MapPin, ShieldCheck, Heart, Sparkles, Palmtree, Anchor } from 'lucide-react';
+import { Sun } from 'lucide-react';
 
 const MainContent: React.FC = () => {
   const { viewMode, hotels, filters, setFilters, selectedHotel, bookingModalData } = useApp();

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-import { Hotel, TouristSpot } from '../types';
 import L from 'leaflet';
 
 export const InteractiveMap: React.FC = () => {

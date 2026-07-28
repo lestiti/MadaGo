@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Building2, Calendar, DollarSign, Users, Star, Bed, Check, X, MessageSquare, Plus, RefreshCw, ChevronRight, TrendingUp } from 'lucide-react';
-import { Room } from '../../types';
+import { Building2, Calendar, DollarSign, Star, MessageSquare, Plus, TrendingUp } from 'lucide-react';
 
 export const OwnerDashboard: React.FC = () => {
   const {
@@ -15,8 +14,7 @@ export const OwnerDashboard: React.FC = () => {
     addHotelRoom,
     addReviewReply,
     updateBookingStatus,
-    formatPrice,
-    currency
+    formatPrice
   } = useApp();
 
   const [activeTab, setActiveTab] = useState<'kpis' | 'availability' | 'bookings' | 'reviews' | 'rooms'>('kpis');
@@ -26,8 +24,8 @@ export const OwnerDashboard: React.FC = () => {
   const [newRoomName, setNewRoomName] = useState('');
   const [newRoomType, setNewRoomType] = useState<'standard' | 'deluxe' | 'suite' | 'bungalow' | 'family'>('deluxe');
   const [newRoomPrice, setNewRoomPrice] = useState(250000);
-  const [newRoomCapacity, setNewRoomCapacity] = useState(2);
-  const [newRoomUnits, setNewRoomUnits] = useState(5);
+  const [newRoomCapacity] = useState(2);
+  const [newRoomUnits] = useState(5);
 
   // Review reply state
   const [replyingReviewId, setReplyingReviewId] = useState<string | null>(null);

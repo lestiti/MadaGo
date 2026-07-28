@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Hotel } from '../types';
 import { useApp } from '../context/AppContext';
-import { Star, MapPin, Heart, Wifi, Waves, Coffee, Sparkles, ChevronRight, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Star, MapPin, Heart, Sparkles, ChevronRight } from 'lucide-react';
 
 interface HotelCardProps {
   hotel: Hotel;

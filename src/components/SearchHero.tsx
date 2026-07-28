@@ -1,10 +1,10 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { MAJUNGA_DISTRICTS } from '../data/majungaData';
-import { Search, Calendar, Users, MapPin, Sparkles, Sun, Palmtree, SlidersHorizontal } from 'lucide-react';
+import { Search, Calendar, Users, MapPin, Sparkles, SlidersHorizontal } from 'lucide-react';
 
 export const SearchHero: React.FC = () => {
-  const { filters, setFilters, resetFilters, hotels } = useApp();
+  const { filters, setFilters, resetFilters } = useApp();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

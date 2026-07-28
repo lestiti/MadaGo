@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { X, Star, MapPin, Users, Wifi, ShieldCheck, Check, Sparkles, MessageSquare, Plus, CornerDownRight } from 'lucide-react';
-import { Hotel, Room } from '../types';
+import { X, Star, MapPin, Users, Sparkles, Plus, CornerDownRight } from 'lucide-react';
+import { Room } from '../types';
 
 export const HotelDetailModal: React.FC = () => {
   const { selectedHotel, setSelectedHotel, setBookingModalData, formatPrice, reviews, addReview } = useApp();

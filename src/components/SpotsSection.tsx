@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Compass, Camera, MapPin, Sun, Navigation } from 'lucide-react';
+import { Compass, MapPin, Sun, Navigation } from 'lucide-react';
 
 export const SpotsSection: React.FC = () => {
   const { spots, setFilters } = useApp();

@@ -1,20 +1,64 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MadaGo Majunga
 
-# Run and deploy your AI Studio app
+Plateforme de réservation d'hôtels et de spots touristiques à Majunga (Mahajanga), Madagascar — avec parcours de réservation et espace propriétaires.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/86ad2a7e-5ed8-4b0b-a715-4ef23cba1ae5
+- React 19 + TypeScript
+- Vite 6
+- Tailwind CSS 4
+- Leaflet (carte interactive)
+- Motion (animations)
+- lucide-react (icônes)
 
-## Run Locally
+## Prérequis
 
-**Prerequisites:**  Node.js
+Node.js 20 ou supérieur.
 
+## Installation
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+```
+
+## Développement
+
+```bash
+npm run dev
+```
+
+L'application démarre sur http://localhost:3000
+
+## Scripts
+
+| Commande          | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Serveur de développement (port 3000) |
+| `npm run build`   | Build de production dans `dist/`     |
+| `npm run preview` | Prévisualise le build de production  |
+| `npm run lint`    | Vérification TypeScript              |
+| `npm run clean`   | Supprime le dossier `dist/`          |
+
+## Configuration
+
+Copier `.env.example` vers `.env.local` et ajuster les valeurs :
+
+```bash
+cp .env.example .env.local
+```
+
+Les variables exposées au client doivent être préfixées par `VITE_`.
+
+## Structure
+
+```
+src/
+├── components/     Composants UI (cartes, modales, navigation, carte)
+│   └── OwnerDashboard/
+├── context/        État global (AppContext)
+├── data/           Données Majunga (hôtels, spots)
+├── types/          Types TypeScript partagés
+├── App.tsx
+├── main.tsx
+└── index.css
+```

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { X, CheckCircle, ShieldCheck, Phone, CreditCard, QrCode, Lock, Printer, Download, Sparkles, Building, ArrowRight } from 'lucide-react';
+import { X, CheckCircle, ShieldCheck, Phone, CreditCard, Lock, Printer, ArrowRight } from 'lucide-react';
 import { PaymentMethod, Booking } from '../types';
 import confetti from 'canvas-confetti';
 

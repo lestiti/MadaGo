@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Palmtree, CheckCircle2, X } from 'lucide-react';
+import { Palmtree, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const NotificationToast: React.FC = () => {

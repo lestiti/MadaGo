@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { Hotel, TouristSpot, HotelReview, Booking, ViewMode, Currency, SearchFilters, Room } from '../types';
 import { INITIAL_HOTELS, MAJUNGA_SPOTS, INITIAL_REVIEWS, INITIAL_BOOKINGS, MGA_PER_EUR } from '../data/majungaData';
 
