@@ -1,0 +1,6 @@
+{
+  "name": "MadaGo Majunga",
+  "description": "Plateforme officielle de réservation d'hôtels et spots touristiques à Majunga, Madagascar avec système de paiement et espace propriétaires.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
